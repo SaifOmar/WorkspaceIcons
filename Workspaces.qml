@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -256,9 +257,9 @@ BarWidget {
 
     // -----------------------------------------------------------------------
 
-    readonly property color fgColor: root.bar ? root.bar.barForeground : Color.foreground
-    readonly property color urgentColor: Color.urgent
-    readonly property color bgColor: root.bar ? root.bar.background : Color.background
+    readonly property color fgColor: root.bar ? root.bar.barForeground : Commons.Color.foreground
+    readonly property color urgentColor: Commons.Color.urgent
+    readonly property color bgColor: root.bar ? root.bar.background : Commons.Color.background
 
     readonly property real trailingGap: root.vertical ? 0 : Style.spaceReal(15)
 
