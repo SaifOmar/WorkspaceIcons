@@ -121,6 +121,19 @@ BarWidget {
         root.wsWindows = map;
     }
 
+    // Coalesce the ID changes of a swap independently of window title churn.
+    Timer {
+        id: swapRefresh
+        interval: 40
+        repeat: false
+        onTriggered: {
+            if (clientsProc.running)
+                restart();
+            else
+                clientsProc.running = true;
+        }
+    }
+
     Timer {
         id: clientRefreshTimer
         interval: 120
@@ -576,6 +589,7 @@ BarWidget {
             // only learned by asking too. Every bar shares what Hyprland
             // answers, so one asks after a plain switch.
             var switched = name === "workspacev2" && root.monitor !== null && root.monitor.focused;
+            if (name === "changeworkspaceid") swapRefresh.restart();
             if (switched || name === "moveworkspacev2" || name === "changeworkspaceid") {
                 Hyprland.refreshMonitors();
                 Hyprland.refreshWorkspaces();
